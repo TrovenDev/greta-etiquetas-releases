@@ -49,6 +49,8 @@ Desenvolvido pela **[Troven](https://www.troven.com.br)**, o aplicativo reúne p
 
 ## Instalar ou atualizar
 
+**Versão 2.6.1:** código da NETO alinhado ao topo, quantidade mais próxima do código e documentação Troven atualizada. [Veja os ajustes](docs/RELEASE-2.6.1.md).
+
 1. Acesse a [última release](https://github.com/TrovenDev/greta-etiquetas-releases/releases/latest).
 2. Baixe e execute **`GretaStudio-win-Setup.exe`**.
 3. Abra o Greta Studio pelo atalho criado na instalação.
@@ -135,9 +137,9 @@ O aplicativo mantém cópias `.bak` dos arquivos de configuração. A credencial
 
 A interface não depende de uma CDN para carregar fontes ou animações. A identidade visual usa esmeralda, floresta e marfim, com **Inter** nos controles e **Unbounded** nos títulos.
 
-### C?digo-fonte
+### Código-fonte
 
-Este reposit?rio distribui o produto e seus instaladores. O desenvolvimento fica em [TrovenDev/greta-etiquetas](https://github.com/TrovenDev/greta-etiquetas), com acesso restrito ? equipe autorizada.
+Este repositório distribui o produto e seus instaladores. O desenvolvimento fica em [TrovenDev/greta-etiquetas](https://github.com/TrovenDev/greta-etiquetas), com acesso restrito à equipe autorizada.
 
 ### Desenvolvimento
 
@@ -180,6 +182,7 @@ docs/                       Guias técnicos, identidade e operação
 - [Impressora e calibração](docs/IMPRESSORA.md)
 - [Arquitetura e manutenção](docs/ARQUITETURA.md)
 - [Novidades da versão 2.6.0](docs/RELEASE-2.6.0.md)
+- [Ajustes da versão 2.6.1](docs/RELEASE-2.6.1.md)
 
 ---
 
