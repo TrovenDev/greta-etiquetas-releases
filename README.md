@@ -44,12 +44,12 @@ Desenvolvido pela **[Troven](https://www.troven.com.br)**, o aplicativo reúne p
 | **Prévia compartilhada com a impressão** | A imagem na interface é gerada pelo mesmo renderizador C# que desenha as etiquetas para o driver. |
 | **Divisão por pacote** | Um produto com 10 peças e pacotes de 3 gera etiquetas com 3, 3, 3 e 1. |
 | **Teste de uma linha** | Confira as posições no rolo antes de enviar o lote. |
-| **Modelos compartilhados** | Um computador publica ajustes e os receptores conectados os recebem sem nova release. |
+| **Modelos pelas releases** | O administrador publica uma nova versão com os modelos salvos; os demais PCs recebem ao atualizar. |
 | **Atualização do aplicativo** | A instalação por Setup verifica novas versões ao abrir e oferece a atualização. |
 
 ## Instalar ou atualizar
 
-**Versão 2.6.4:** corrige a busca automática de atualizações e adiciona **Buscar atualização** em Guia de uso. Mantém a correção dos acentos, o botão **Limpar lote** e os ajustes da NETO. [Veja os ajustes](docs/RELEASE-2.6.4.md).
+**Versão 2.6.5:** botão **Publicar atualização** no computador administrador e modelos distribuídos pelas releases, sem token nos receptores. [Veja os ajustes](docs/RELEASE-2.6.5.md).
 
 1. Acesse a [última release](https://github.com/TrovenDev/greta-etiquetas-releases/releases/latest).
 2. Baixe e execute **`GretaStudio-win-Setup.exe`**.
@@ -74,19 +74,13 @@ A quantidade é o conteúdo impresso no campo. Com a divisão por pacote desativ
 
 ## Um ajuste, modelos atualizados
 
-O computador **publicador** salva um modelo e envia a alteração para um arquivo versionado no GitHub. Os computadores **receptores** consultam esse arquivo ao abrir o aplicativo e periodicamente durante o uso.
+Somente o computador administrador prepara os modelos. **Salvar modelo** altera apenas os dados locais; nada é publicado automaticamente ao salvar.
 
-| Publicador | Receptores |
-| --- | --- |
-| Edita e publica os modelos. | Recebem os modelos publicados. |
-| Precisa de acesso Contents: leitura e gravação ao repositório. | Em repositório privado, precisam de acesso Contents: somente leitura. |
-| Mantém uma fila de envio se a conexão falhar. | Mantêm os modelos locais enquanto não conseguem atualizar. |
+Quando os ajustes estiverem prontos, use **Modelos → Publicar atualização** e confirme. O processo captura os modelos salvos, incrementa a versão, executa os testes e publica a release no GitHub.
 
-Configure a conexão em **Modelos → Sincronização**, uma vez por computador. O destino desta operação é `TrovenDev/greta-etiquetas`, branch `main`, arquivo [`configuracao-compartilhada/etiquetas.xml`](https://github.com/TrovenDev/greta-etiquetas/blob/main/configuracao-compartilhada/etiquetas.xml).
+Nos demais PCs, basta aceitar a atualização do aplicativo ou usar **Guia de uso → Buscar atualização**. **Não é necessário configurar token ou sincronização nos receptores.** Os modelos chegam junto com a nova versão, mantendo impressora, perfil físico e produtos locais.
 
-Cada publicação registra um commit no histórico do Git. **Impressora, perfil físico, deslocamentos do driver e produtos do lote permanecem locais.** As credenciais são protegidas pelo usuário Windows e não fazem parte do repositório ou do instalador.
-
-A consulta ocorre a cada minuto com autenticação ou a cada dois minutos sem token em repositórios públicos. O recebimento é adiado enquanto o editor está aberto. Consulte o [guia de sincronização](docs/SINCRONIZACAO.md).
+O botão é habilitado apenas no administrador, que possui o projeto e a autenticação de publicação configurados. As credenciais não são incluídas no instalador. Veja o [guia de publicação](docs/PUBLICACAO-LOCAL.md).
 
 ## Precisão no rolo
 
@@ -116,12 +110,12 @@ Na versão instalada, os dados ficam em:
 | --- | --- |
 | `empresas.xml` | Empresas e layouts por modelo. |
 | `configuracao-etiquetas.xml` | Impressora e perfis físicos de impressão. |
-| `sincronizacao.json` | Destino e modo da conexão dos modelos. |
-| `sync-pendente.xml` | Alterações aguardando envio, quando houver. |
+| `publicador-local.json` | Habilita a publicação apenas no computador administrador. |
+| `modelos-release.sha256` | Recibo da revisão de modelos aplicada. |
 | `historico-impressoes.txt` | Registro dos lotes enviados. |
 | `ultima-impressao.txt` | Diagnóstico da última impressão. |
 
-O aplicativo mantém cópias `.bak` dos arquivos de configuração. A credencial protegida é vinculada ao usuário Windows: ao configurar outro computador, informe uma credencial própria pela interface.
+O aplicativo mantém cópias `.bak` dos arquivos de configuração. O computador administrador usa sua própria autenticação de publicação. Os receptores não precisam de credencial para receber os modelos pelas atualizações.
 
 ## Por dentro do produto
 
@@ -132,7 +126,7 @@ O aplicativo mantém cópias `.bak` dos arquivos de configuração. A credencial
 | Movimento | GSAP e Lottie, distribuídos localmente |
 | Impressão | `System.Drawing` e driver do Windows |
 | Modelos e persistência | XML, com configuração independente por empresa |
-| Compartilhamento | GitHub Contents API, fila local e histórico de commits |
+| Distribuição dos modelos | Pacote versionado na release, com recibo de aplicação por computador |
 | Distribuição | Velopack e GitHub Releases |
 
 A interface não depende de uma CDN para carregar fontes ou animações. A identidade visual usa esmeralda, floresta e marfim, com **Inter** nos controles e **Unbounded** nos títulos.
@@ -177,7 +171,7 @@ docs/                       Guias técnicos, identidade e operação
 
 ## Documentação
 
-- [Configurar a sincronização entre computadores](docs/SINCRONIZACAO.md)
+- [Publicar atualizações pelo computador administrador](docs/PUBLICACAO-LOCAL.md)
 - [Identidade visual e interface](docs/IDENTIDADE-VISUAL.md)
 - [Impressora e calibração](docs/IMPRESSORA.md)
 - [Arquitetura e manutenção](docs/ARQUITETURA.md)
@@ -186,6 +180,7 @@ docs/                       Guias técnicos, identidade e operação
 - [Botão Limpar lote na versão 2.6.2](docs/RELEASE-2.6.2.md)
 - [Correção de acentuação na versão 2.6.3](docs/RELEASE-2.6.3.md)
 - [Correção do atualizador na versão 2.6.4](docs/RELEASE-2.6.4.md)
+- [Publicação de modelos na versão 2.6.5](docs/RELEASE-2.6.5.md)
 
 ---
 
