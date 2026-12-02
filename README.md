@@ -49,7 +49,7 @@ Desenvolvido pela **[Troven](https://www.troven.com.br)**, o aplicativo reúne p
 
 ## Instalar ou atualizar
 
-**Versão 2.6.2:** botão **Limpar lote** junto das ações de colagem, com confirmação antes de remover os produtos. Inclui os ajustes da NETO e a documentação Troven. [Veja os ajustes](docs/RELEASE-2.6.2.md).
+**Versão 2.6.3:** correção dos acentos na sincronização e em outros textos da interface. Inclui o botão **Limpar lote**, os ajustes da NETO e a documentação Troven. [Veja os ajustes](docs/RELEASE-2.6.3.md).
 
 1. Acesse a [última release](https://github.com/TrovenDev/greta-etiquetas-releases/releases/latest).
 2. Baixe e execute **`GretaStudio-win-Setup.exe`**.
@@ -184,6 +184,7 @@ docs/                       Guias técnicos, identidade e operação
 - [Novidades da versão 2.6.0](docs/RELEASE-2.6.0.md)
 - [Ajustes da versão 2.6.1](docs/RELEASE-2.6.1.md)
 - [Botão Limpar lote na versão 2.6.2](docs/RELEASE-2.6.2.md)
+- [Correção de acentuação na versão 2.6.3](docs/RELEASE-2.6.3.md)
 
 ---
 

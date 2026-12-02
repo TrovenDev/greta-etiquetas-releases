@@ -26,8 +26,8 @@ Validação: `scripts/build.ps1`, `scripts/check.ps1` e inspeção da janela, in
 
 ## Interface web do aplicativo
 
-A ?rea principal agora usa HTML/CSS/JavaScript em WebView2 (`Brand/studio.*`). Inputs, menus de sele??o, tabela e modais seguem o mesmo desenho. Os menus oferecem setas, Home/End, Enter, Escape e busca pela primeira letra. GSAP anima a entrada das p?ginas e o Lottie oficial permanece local.
+A área principal agora usa HTML/CSS/JavaScript em WebView2 (`Brand/studio.*`). Inputs, menus de seleção, tabela e modais seguem o mesmo desenho. Os menus oferecem setas, Home/End, Enter, Escape e busca pela primeira letra. GSAP anima a entrada das páginas e o Lottie oficial permanece local.
 
-`WebWorkspace.cs` hospeda apenas a origem local `https://greta.invalid/studio.html`; `MainForm.Web.cs` valida comandos e usa os servi?os existentes. Pr?via em PNG e impress?o continuam no mesmo renderizador C#, com os layouts XML por empresa. O editor web trabalha sobre uma c?pia e s? grava ao confirmar. Sem WebView2, a interface nativa permanece como alternativa.
+`WebWorkspace.cs` hospeda apenas a origem local `https://greta.invalid/studio.html`; `MainForm.Web.cs` valida comandos e usa os serviços existentes. Prévia em PNG e impressão continuam no mesmo renderizador C#, com os layouts XML por empresa. O editor web trabalha sobre uma cópia e só grava ao confirmar. Sem WebView2, a interface nativa permanece como alternativa.
 
-Verifica??o integrada: executar `GretaStudio.exe --web-self-test <pasta-de-relatorio>`. Usa uma pasta de dados isolada, testa os seletores por teclado e clique, cadastra c?digo com zeros e Unicode, salva/reabre um layout e verifica a quantidade da NETO em Y=7,4 mm. N?o envia impress?o. O relat?rio inclui capturas da tela, do dropdown e do editor.
+Verificação integrada: executar `GretaStudio.exe --web-self-test <pasta-de-relatorio>`. Usa uma pasta de dados isolada, testa os seletores por teclado e clique, cadastra código com zeros e Unicode, salva/reabre um layout e verifica a quantidade da NETO em Y=7,4 mm. Não envia impressão. O relatório inclui capturas da tela, do dropdown e do editor.
