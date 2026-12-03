@@ -45,11 +45,11 @@ Desenvolvido pela **[Troven](https://www.troven.com.br)**, o aplicativo reúne p
 | **Divisão por pacote** | Um produto com 10 peças e pacotes de 3 gera etiquetas com 3, 3, 3 e 1. |
 | **Teste de uma linha** | Confira as posições no rolo antes de enviar o lote. |
 | **Modelos pelas releases** | O administrador publica uma nova versão com os modelos salvos; os demais PCs recebem ao atualizar. |
-| **Atualização do aplicativo** | A instalação por Setup verifica novas versões ao abrir e oferece a atualização. |
+| **Atualização do aplicativo** | Baixa novas versões em segundo plano e instala silenciosamente ao fechar o aplicativo. |
 
 ## Instalar ou atualizar
 
-**Versão 2.6.5:** botão **Publicar atualização** no computador administrador e modelos distribuídos pelas releases, sem token nos receptores. [Veja os ajustes](docs/RELEASE-2.6.5.md).
+**Versão 2.6.6:** peso do Neto no topo, alinhamento vertical no editor e atualizações silenciosas. [Veja os ajustes](docs/RELEASE-2.6.6.md).
 
 1. Acesse a [última release](https://github.com/TrovenDev/greta-etiquetas-releases/releases/latest).
 2. Baixe e execute **`GretaStudio-win-Setup.exe`**.
@@ -57,7 +57,7 @@ Desenvolvido pela **[Troven](https://www.troven.com.br)**, o aplicativo reúne p
 
 O instalador verifica o **Microsoft Edge WebView2 Runtime**, usado pela interface. A distribuição inclui o runtime .NET necessário ao aplicativo. O instalador ainda não possui assinatura digital.
 
-Já usa uma versão instalada? Abra o programa e aceite a atualização quando ela for oferecida. A **2.6.0** introduz a interface web e a sincronização; essa atualização inicial precisa ser instalada nos computadores que receberão modelos compartilhados.
+Já usa uma versão instalada? A partir da **2.6.6**, novas versões são baixadas ao abrir e verificadas a cada 30 minutos, sem confirmação. A instalação ocorre silenciosamente ao fechar; a próxima abertura usa a versão nova. Quem está na **2.6.5 ou anterior** precisa aceitar a atualização para a 2.6.6 uma vez, pois o aviso pertence ao código antigo.
 
 Também há um **pacote portátil** na página de releases. Nesse modo, os dados ficam ao lado do executável e a atualização do aplicativo é manual.
 
@@ -78,7 +78,7 @@ Somente o computador administrador prepara os modelos. **Salvar modelo** altera 
 
 Quando os ajustes estiverem prontos, use **Modelos → Publicar atualização** e confirme. O processo captura os modelos salvos, incrementa a versão, executa os testes e publica a release no GitHub.
 
-Nos demais PCs, basta aceitar a atualização do aplicativo ou usar **Guia de uso → Buscar atualização**. **Não é necessário configurar token ou sincronização nos receptores.** Os modelos chegam junto com a nova versão, mantendo impressora, perfil físico e produtos locais.
+Nos demais PCs com a 2.6.6 ou posterior, a atualização é automática: basta fechar e abrir o aplicativo depois do download. **Não é necessário configurar token ou sincronização nos receptores.** Os modelos chegam junto com a nova versão, mantendo impressora, perfil físico e produtos locais. **Guia de uso → Buscar atualização** permite antecipar a verificação.
 
 O botão é habilitado apenas no administrador, que possui o projeto e a autenticação de publicação configurados. As credenciais não são incluídas no instalador. Veja o [guia de publicação](docs/PUBLICACAO-LOCAL.md).
 
@@ -131,10 +131,6 @@ O aplicativo mantém cópias `.bak` dos arquivos de configuração. O computador
 
 A interface não depende de uma CDN para carregar fontes ou animações. A identidade visual usa esmeralda, floresta e marfim, com **Inter** nos controles e **Unbounded** nos títulos.
 
-### Código-fonte
-
-Este repositório distribui o produto e seus instaladores. O desenvolvimento fica em [TrovenDev/greta-etiquetas](https://github.com/TrovenDev/greta-etiquetas), com acesso restrito à equipe autorizada.
-
 ### Desenvolvimento
 
 Requer Windows e o SDK do .NET 10. Os scripts usam o SDK local em `.tools/dotnet` quando disponível.
@@ -181,6 +177,7 @@ docs/                       Guias técnicos, identidade e operação
 - [Correção de acentuação na versão 2.6.3](docs/RELEASE-2.6.3.md)
 - [Correção do atualizador na versão 2.6.4](docs/RELEASE-2.6.4.md)
 - [Publicação de modelos na versão 2.6.5](docs/RELEASE-2.6.5.md)
+- [Peso no topo e atualização silenciosa na versão 2.6.6](docs/RELEASE-2.6.6.md)
 
 ---
 

@@ -7,7 +7,7 @@ O fluxo atual distribui os modelos junto com uma release do aplicativo. Os recep
 1. No computador administrador, edite as etiquetas e clique em **Salvar modelo**. Isso salva apenas os dados locais.
 2. Quando os ajustes estiverem prontos, abra **Modelos → Publicar atualização** e confirme.
 3. O status informa preparação, geração do instalador, envio e conclusão. O processo pode levar alguns minutos; mantenha o computador ligado e conectado.
-4. Nos demais PCs, abra o aplicativo e aceite a atualização, ou use **Guia de uso → Buscar atualização**.
+4. Nos demais PCs com a 2.6.6 ou posterior, o download ocorre em segundo plano e a instalação é silenciosa ao fechar. Abra novamente para usar a versão nova. **Guia de uso → Buscar atualização** antecipa a verificação. Versões anteriores precisam aceitar a atualização para a 2.6.6 uma vez.
 
 Somente os modelos salvos até a captura inicial da publicação são incluídos. Se editar novamente durante o processo, publique outra atualização depois de concluí-lo.
 
